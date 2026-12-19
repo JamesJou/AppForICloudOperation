@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect to iCloud Photos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="brand">iCloud Photos</span>
+      <nav>
+        <a href="index.html" class="active">Connect</a>
+        <a href="library.html">Photo library</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <h1>Connect to iCloud Photos</h1>
+    <p class="subtitle">This app shows the photos that Apple's iCloud for Windows keeps in sync on this PC.
+      You sign in to iCloud in iCloud for Windows, so your Apple ID password is never entered here.</p>
+
+    <section class="panel" aria-live="polite">
+      <div class="status-line">
+        <span id="status-dot" class="dot" aria-hidden="true"></span>
+        <span id="status-text">Checking…</span>
+      </div>
+      <p class="meta">Photos folder: <span id="folder" class="path">…</span></p>
+
+      <div class="actions">
+        <a id="open-library" class="button primary hidden" href="library.html">Open my photo library</a>
+        <button type="button" id="check-again">Check again</button>
+      </div>
+    </section>
+
+    <section id="setup" class="panel hidden">
+      <h2>Set up iCloud for Windows</h2>
+      <ol class="steps">
+        <li>Install <strong>iCloud for Windows</strong> from the Microsoft Store (it's free, from Apple).</li>
+        <li>Open it and <strong>sign in with your Apple ID</strong>. Apple will ask for your two-factor code.</li>
+        <li>Turn on <strong>Photos</strong>, open its options, make sure <strong>iCloud Photos</strong> is selected, then click <strong>Apply</strong>.</li>
+        <li>Wait for your photos to appear in File Explorer under <strong>Pictures › iCloud Photos</strong>, then click <strong>Check again</strong> above.</li>
+      </ol>
+      <p class="meta">If iCloud for Windows uses a different folder, set <code>icloud.photos.folder</code> in
+        <code>application.properties</code> to that folder and restart this app.</p>
+    </section>
+
+    <div id="message" class="message hidden" role="status"></div>
+  </main>
+
+  <script src="js/connect.js"></script>
+</body>
+</html>

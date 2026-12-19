@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Library · iCloud Photos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="brand">iCloud Photos</span>
+      <nav>
+        <a href="index.html">Connect</a>
+        <a href="library.html" class="active">Photo library</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Photo library</h1>
+    <p class="subtitle">Newest first, 10 at a time. Changes you make here reach iCloud when iCloud for Windows syncs.</p>
+
+    <div class="toolbar">
+      <span id="summary" class="summary" aria-live="polite">Loading…</span>
+      <input id="file-input" type="file" multiple hidden
+             accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,.heic,.heif,.dng,.mov,.mp4,.m4v">
+      <button type="button" id="upload-button" class="primary">Upload photos…</button>
+      <button type="button" id="refresh-button">Refresh</button>
+    </div>
+
+    <div id="message" class="message hidden" role="status"></div>
+
+    <nav class="pager" aria-label="Library pages">
+      <button type="button" class="prev-button">&larr; Previous</button>
+      <span class="page-info" aria-live="polite"></span>
+      <button type="button" class="next-button">Next &rarr;</button>
+    </nav>
+
+    <div id="photos" class="grid"></div>
+
+    <nav class="pager" aria-label="Library pages">
+      <button type="button" class="prev-button">&larr; Previous</button>
+      <span class="page-info"></span>
+      <button type="button" class="next-button">Next &rarr;</button>
+    </nav>
+  </main>
+
+  <script src="js/library.js"></script>
+</body>
+</html>
